@@ -3,10 +3,13 @@ import { Image } from 'astro:assets'
 
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Icon, Label } from 'astro-pure/user'
+import { Button, Card, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
+import SkillLayout from '@/components/home/SkillLayout.astro'
 import config from '@/site-config'
+
+import { profile } from '../profile.config'
 
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -36,12 +39,26 @@ if (!images[imagePath])
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-medium'>{config.author}</h1>
         <p class='text-muted-foreground'>{config.description}</p>
-        <Label title='GitHub' as='a' href='https://github.com/shaneworld' target='_blank'>
-          <Icon name='github' class='size-5' slot='icon' />
-        </Label>
+        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
+          <Label title={profile.location}>
+            <Icon name='location' class='size-5' slot='icon' />
+          </Label>
+          <Label title='GitHub' as='a' href={profile.github} target='_blank'>
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
+        </div>
       </div>
     </section>
-    <div id='content' class='animate w-full md:w-4/5'>
+    <div id='content' class='animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      {
+        profile.about.length > 0 && (
+          <Section title='关于我'>
+            {profile.about.map((text) => (
+              <p class='text-muted-foreground'>{text}</p>
+            ))}
+          </Section>
+        )
+      }
       {
         allPostsByDate.length > 0 && (
           <Section title='最新文章'>
@@ -53,6 +70,36 @@ if (!images[imagePath])
               ))}
             </ul>
             <Button title='全部文章' class='w-fit self-end' href='/blog' variant='ahead' />
+          </Section>
+        )
+      }
+      {
+        [
+          { title: '教育经历', entries: profile.education },
+          { title: '证书与认证', entries: profile.certifications }
+        ].map(
+          ({ title, entries }) =>
+            entries.length > 0 && (
+              <Section title={title}>
+                {entries.map((entry) => (
+                  <Card
+                    as={entry.url ? 'a' : 'div'}
+                    heading={entry.title}
+                    subheading={entry.detail}
+                    date={entry.date}
+                    href={entry.url}
+                  />
+                ))}
+              </Section>
+            )
+        )
+      }
+      {
+        profile.skills.length > 0 && (
+          <Section title='技能'>
+            {profile.skills.map((group) => (
+              <SkillLayout {...group} />
+            ))}
           </Section>
         )
       }

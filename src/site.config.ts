@@ -7,7 +7,7 @@ export const theme: ThemeUserConfig = {
   /** Will be used in index page & copyright declaration */
   author: 'Shane',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'Shane 的个人博客，记录技术笔记与实践经验。',
+  description: 'Log something useless but interesting.',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/logo.png',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
@@ -27,7 +27,7 @@ export const theme: ThemeUserConfig = {
   /** Set a logo image to show in the homepage. */
   logo: {
     src: '/src/assets/avatar.png',
-    alt: 'Avatar'
+    alt: '头像'
   },
 
   titleDelimiter: '•',
@@ -135,9 +135,9 @@ export const integ: IntegrationUserConfig = {
   },
   // Comment system
   waline: {
-    enable: true,
+    enable: false,
     // Server service link
-    server: 'https://astro-theme-pure-waline.arthals.ink/',
+    server: '',
     // Show meta info for comments
     showMeta: false,
     // Refer https://waline.js.org/en/guide/features/emoji.html

@@ -57,16 +57,16 @@ const paginationProps = {
     </div>
     {
       page.data.length === 0 ? (
-        <p>No posts yet.</p>
+        <p>暂无文章。</p>
       ) : (
         <div class='grid gap-y-16 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
-          <section aria-label='Blog posts list' class='animate' id='content'>
+          <section aria-label='文章列表' class='animate' id='content'>
             {/* header */}
             <div class='mb-3 flex flex-col justify-between text-sm sm:mb-5 sm:flex-row'>
               <span class='text-muted-foreground'>
                 第 {page.currentPage} 页，共 {collectionsCount} 篇文章
               </span>
-              <a aria-label='View all blog by years' href='/archives' data-astro-prefetch>
+              <a aria-label='按年份浏览文章' href='/archives' data-astro-prefetch>
                 按年份浏览 →
               </a>
             </div>
@@ -97,7 +97,7 @@ const paginationProps = {
                 }
               </ul>
               <span class='mt-4 block sm:text-end'>
-                <a aria-label='View all blog categories' href='/tags' data-astro-prefetch>
+                <a aria-label='查看所有标签' href='/tags' data-astro-prefetch>
                   全部标签 →
                 </a>
               </span>

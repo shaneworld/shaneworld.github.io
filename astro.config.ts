@@ -71,6 +71,10 @@ export default defineConfig({
 
   // [Markdown]
   markdown: {
+    remarkRehype: {
+      footnoteLabel: '脚注',
+      footnoteBackLabel: (index: number) => `返回正文中的脚注引用 ${index + 1}`
+    },
     remarkPlugins: [remarkMath],
     rehypePlugins: [
       [rehypeKatex, {}],

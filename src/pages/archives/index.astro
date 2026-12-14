@@ -24,9 +24,9 @@ const meta = {
       <h1 class='mb-6 text-3xl font-medium'>归档</h1>
     </div>
 
-    {allPosts.length === 0 && <p>No posts yet.</p>}
+    {allPosts.length === 0 && <p>暂无文章。</p>}
 
-    <section id='content' class='animate' aria-label='Blog post list'>
+    <section id='content' class='animate' aria-label='文章列表'>
       {
         allPostsByYear.map(([year, posts]) => (
           <div class='relative mt-20'>
@@ -37,7 +37,7 @@ const meta = {
               <samp>{year}</samp>
             </h2>
             <p class='px-5 text-muted-foreground'>
-              {posts.length} post{posts.length > 1 && 's'}
+              {posts.length} 篇文章
             </p>
             <ul class='flex flex-col text-start'>
               {posts.map((p) => (

@@ -62,7 +62,7 @@ const paginationProps = {
       </h1>
     </div>
 
-    <section id='content' class='animate' aria-label='Blog post list'>
+    <section id='content' class='animate' aria-label='文章列表'>
       <ul class='flex flex-col gap-y-3 text-start'>
         {page.data.map((post) => <PostPreview {post} detailed />)}
       </ul>

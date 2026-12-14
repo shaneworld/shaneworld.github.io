@@ -3,7 +3,7 @@ import { Image } from 'astro:assets'
 
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button } from 'astro-pure/user'
+import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import config from '@/site-config'
@@ -36,7 +36,9 @@ if (!images[imagePath])
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-medium'>{config.author}</h1>
         <p class='text-muted-foreground'>{config.description}</p>
-        <Button title='GitHub' href='https://github.com/shaneworld' variant='ahead' />
+        <Label title='GitHub' as='a' href='https://github.com/shaneworld' target='_blank'>
+          <Icon name='github' class='size-5' slot='icon' />
+        </Label>
       </div>
     </section>
     <div id='content' class='animate w-full md:w-4/5'>
